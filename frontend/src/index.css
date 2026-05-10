@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-gray-900 text-gray-100; }
+
+.chat-bubble { @apply max-w-[70%] p-3 rounded-lg my-2; }
+.chat-user { @apply bg-gray-700 self-end; }
+.chat-ai { @apply bg-indigo-600 self-start; }
