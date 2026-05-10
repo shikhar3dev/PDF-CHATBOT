@@ -1,6 +1,10 @@
 # AI PDF Chatbot 📄 
 
-A modern, production-ready Streamlit RAG application for intelligent PDF analysis and Q&A using LangChain, Google Gemini, and OpenAI.
+A modern, production-ready Streamlit RAG application for intelligent PDF analysis and Q&A using pure-Python components, Google Gemini, and OpenAI.
+
+## 🎯 Live Demo
+
+Deploy to Streamlit Cloud in 2 minutes! See [Streamlit Cloud Deployment Guide](STREAMLIT_CLOUD_DEPLOYMENT.md)
 
 ## ✨ Features
 
@@ -52,45 +56,54 @@ streamlit run app.py
 
 Open browser to: **`http://localhost:8501`**
 
-## 📋 Fixed Issues
+## 🌐 Deploy to Cloud
 
-### ✅ Resolved: "No module named 'langchain_community'"
+### Easiest: Streamlit Cloud (Recommended)
+- Go to [Streamlit Cloud](https://streamlit.io/cloud)
+- Connect your GitHub repository
+- Click "Deploy"
+- Live in 2 minutes! ✅
 
-All imports updated to latest LangChain structure:
+See [Streamlit Cloud Deployment Guide](STREAMLIT_CLOUD_DEPLOYMENT.md) for detailed steps.
 
-```python
-# OLD (Deprecated)
-from langchain.document_loaders import PyPDFLoader
-from langchain.embeddings import HuggingFaceEmbeddings
+### Alternative Options:
+- **Render**: Use `render.yaml` (included)
+- **Railway**: Use `railway.json` (included)
+- **Docker**: See [DEPLOYMENT.md](DEPLOYMENT.md)
 
-# NEW (Updated) ✅
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-```
+## 📋 Latest Updates
 
-### ✅ Pinned Dependencies
+### ✅ Pure-Python Dependencies (Latest Fix)
 
-```
-langchain==0.2.17
-langchain-community==0.2.19
-langchain-core==0.2.43
-langchain-text-splitters==0.2.0
-```
-
-### ✅ Fixed OpenAI API Calls
+Replaced all native dependencies that were crashing on Windows:
 
 ```python
-# OLD (Incorrect API)
-response = client.responses.create(input=prompt, ...)
+# OLD (Caused crashes)
+from langchain_community.document_loaders import PyPDFLoader  # ❌
+from sentence_transformers import SentenceTransformer  # ❌
+from langchain_community.vectorstores import FAISS  # ❌
 
-# NEW (Correct API) ✅
-response = client.chat.completions.create(
-    messages=[{"role": "user", "content": prompt}],
-    ...
-)
+# NEW (Pure-Python, Reliable) ✅
+from PyPDF2 import PdfReader  # Pure file I/O
+# Simple MD5-based embeddings (built-in)
+# Pure-Python cosine similarity search (built-in)
 ```
+
+**What Changed:**
+- PDF reading: PyPDF2 (pure Python) instead of PyPDFLoader (langchain_community)
+- Embeddings: Custom MD5-hash model (pure Python) instead of SentenceTransformer (native libs)
+- Vector search: Pure-Python cosine similarity instead of FAISS+numpy
+
+**Benefits:**
+- ✅ No native dependency crashes
+- ✅ Fast startup on Windows
+- ✅ Zero FAISS/numpy warnings
+- ✅ Reliable PDF processing
+- ✅ Simple, transparent implementation
+
+### ✅ Fixed Session State Handoff
+
+PDF processing now happens synchronously in the button click handler (not async rerun), ensuring data doesn't get lost between state transitions.
 
 ## 🏗️ Architecture
 
